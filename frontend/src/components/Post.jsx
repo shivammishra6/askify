@@ -74,55 +74,96 @@ const Post = ({ question }) => {
   };
 
   return (
-    <div className="mb-10 bg-[#2e2d2c] rounded-2xl p-4 min-w-[300px]">
-      <p className="text-[14px]">{question.username}</p>
-      <p className="text-[18px] font-bold">{question.question}</p>
-      <div className="flex space-x-3 mt-2">
+    <div
+      className="mb-4 min-w-[300px] rounded-xl
+  border border-white/10 bg-[#111827]
+  p-4 hover:border-blue-500/30
+  transition-all duration-200"
+    >
+      {/* User */}
+      <div className="flex items-center gap-2 mb-3">
+        <div
+          className="w-7 h-7 rounded-full
+      bg-gradient-to-br from-cyan-500 to-blue-600
+      flex items-center justify-center
+      text-white text-xs font-bold uppercase"
+        >
+          {question.username?.charAt(0)}
+        </div>
+
+        <p className="text-xs font-medium text-gray-400">{question.username}</p>
+      </div>
+
+      {/* Question */}
+      <p
+        className="text-base font-semibold text-gray-100
+    leading-relaxed mb-4"
+      >
+        {question.question}
+      </p>
+
+      {/* Actions */}
+      <div
+        className="flex items-center gap-2
+    border-t border-white/10 pt-3"
+      >
         <motion.button
           onClick={updateLikes}
-          whileTap={{ scale: 0.8 }}
-          className={`py-1 px-2 rounded-lg cursor-pointer flex items-center space-x-2 transition-all ${
-            liked ? "bg-blue-500 text-white hover:bg-blue-600" : "bg-gray-200 text-black hover:bg-gray-400"
-          }`}
+          whileTap={{ scale: 0.85 }}
+          className={`px-3 py-1.5 rounded-lg flex items-center
+        gap-1.5 text-xs font-medium transition-all ${
+          liked
+            ? "bg-blue-500/20 text-blue-400"
+            : "bg-white/5 text-gray-400 hover:text-blue-400"
+        }`}
         >
-          <ThumbsUp className="w-4 h-4" />
-          <span>{likes}</span>
+          <ThumbsUp size={14} />
+          {likes}
         </motion.button>
 
         <motion.button
           onClick={updateDislikes}
-          whileTap={{ scale: 0.8 }}
-          className={`py-1 px-2 rounded-lg flex cursor-pointer items-center space-x-2 transition-all ${
-            disliked ? "bg-red-500 text-white hover:bg-red-600" : "bg-gray-200 text-black hover:bg-gray-400"
-          }`}
+          whileTap={{ scale: 0.85 }}
+          className={`px-3 py-1.5 rounded-lg flex items-center
+        gap-1.5 text-xs font-medium transition-all ${
+          disliked
+            ? "bg-red-500/20 text-red-400"
+            : "bg-white/5 text-gray-400 hover:text-red-400"
+        }`}
         >
-          <ThumbsDown className="w-4 h-4" />
-          <span>{dislikes}</span>
+          <ThumbsDown size={14} />
+          {dislikes}
         </motion.button>
 
         <motion.button
           onClick={handleCommentClick}
-          whileTap={{ scale: 0.8 }}
-          className={`py-1 px-2 cursor-pointer hover:bg-gray-400 rounded-lg flex items-center space-x-2 transition-all bg-gray-200 text-black`}
+          whileTap={{ scale: 0.9 }}
+          className="px-3 py-1.5 rounded-lg flex items-center
+        gap-1.5 text-xs font-semibold
+        bg-blue-500/10 text-blue-400
+        hover:bg-blue-500/20 transition-all"
         >
-          <MessageSquare className="w-4 h-4" />
-          <span>Answer</span>
+          <MessageSquare size={14} />
+          Answer
         </motion.button>
 
         {question.userId === user.id && (
-          <div className="flex gap-4">
-            <motion.button
-              className="cursor-pointer bg-gray-200 hover:bg-gray-400 p-2 rounded-lg"
+          <div className="flex items-center gap-2 ml-auto">
+            <button
               onClick={handleUpdate}
+              className="p-1.5 rounded-lg text-gray-400
+            hover:bg-amber-500/10 hover:text-amber-400"
             >
-              <Pen className="h-4 w-4 text-black" />
-            </motion.button>
-            <motion.button
-              className="text-[#f54263] hover:text-[red] cursor-pointer"
+              <Pen size={15} />
+            </button>
+
+            <button
               onClick={handleDelete}
+              className="p-1.5 rounded-lg text-gray-400
+            hover:bg-red-500/10 hover:text-red-400"
             >
-              <Trash2 className="w-5 h-5" />
-            </motion.button>
+              <Trash2 size={15} />
+            </button>
           </div>
         )}
       </div>
